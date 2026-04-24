@@ -1,0 +1,343 @@
+{
+  "datasets": [
+    {
+      "displayName": "ehr",
+      "name": "d28d4b09",
+      "queryLines": [
+        "SELECT * FROM melissap.melissa_pang.ehr"
+      ]
+    },
+    {
+      "displayName": "parsed_clinical_notes",
+      "name": "4283e7ce",
+      "queryLines": [
+        "SELECT * FROM melissap.melissa_pang.parsed_clinical_notes"
+      ]
+    },
+    {
+      "displayName": "lung_cancer_images",
+      "name": "d613de43",
+      "queryLines": [
+        "SELECT * FROM melissap.melissa_pang.lung_cancer_images"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "displayName": "summary",
+      "layout": [
+        {
+          "position": {
+            "height": 3,
+            "width": 4,
+            "x": 0,
+            "y": 0
+          },
+          "widget": {
+            "name": "total_patients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d28d4b09",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "COUNT(DISTINCT `patient_id`)",
+                      "name": "countdistinct(patient_id)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Patients",
+                  "fieldName": "countdistinct(patient_id)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "exact"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Total Patients"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 3,
+            "width": 4,
+            "x": 4,
+            "y": 0
+          },
+          "widget": {
+            "name": "total_notes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "4283e7ce",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "COUNT(`*`)",
+                      "name": "count(*)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Notes",
+                  "fieldName": "count(*)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "exact"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Clinical Notes"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 3,
+            "width": 4,
+            "x": 8,
+            "y": 0
+          },
+          "widget": {
+            "name": "total_images",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d613de43",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "COUNT(`*`)",
+                      "name": "count(*)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "value": {
+                  "displayName": "Images",
+                  "fieldName": "count(*)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "exact"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Medical Images"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 12,
+            "x": 0,
+            "y": 3
+          },
+          "widget": {
+            "name": "diagnosis_by_stage",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d28d4b09",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`stage`",
+                      "name": "stage"
+                    },
+                    {
+                      "expression": "`diagnosis`",
+                      "name": "diagnosis"
+                    },
+                    {
+                      "expression": "COUNT(DISTINCT `patient_id`)",
+                      "name": "countdistinct(patient_id)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "color": {
+                  "displayName": "Stage",
+                  "fieldName": "stage",
+                  "legend": {
+                    "position": "right"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "x": {
+                  "displayName": "Diagnosis",
+                  "fieldName": "diagnosis",
+                  "scale": {
+                    "sort": {
+                      "by": "y-reversed"
+                    },
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "displayName": "Patient Count",
+                  "fieldName": "countdistinct(patient_id)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "exact"
+                    },
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Patients by Diagnosis and Stage"
+              },
+              "version": 3,
+              "widgetType": "bar"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 12,
+            "x": 0,
+            "y": 9
+          },
+          "widget": {
+            "name": "diagnosis_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d28d4b09",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`diagnosis`",
+                      "name": "diagnosis"
+                    },
+                    {
+                      "expression": "DATE_TRUNC(\"MONTH\", `diagnosis_date`)",
+                      "name": "monthly(diagnosis_date)"
+                    },
+                    {
+                      "expression": "COUNT(DISTINCT `patient_id`)",
+                      "name": "countdistinct(patient_id)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "color": {
+                  "displayName": "Diagnosis",
+                  "fieldName": "diagnosis",
+                  "legend": {
+                    "position": "right"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "x": {
+                  "displayName": "Diagnosis Month",
+                  "fieldName": "monthly(diagnosis_date)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "displayName": "Patient Count",
+                  "fieldName": "countdistinct(patient_id)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "exact"
+                    },
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Diagnosis Trend Over Time"
+              },
+              "version": 3,
+              "widgetType": "line"
+            }
+          }
+        }
+      ],
+      "layoutVersion": "GRID_V1",
+      "name": "0920a246",
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "applyModeEnabled": false,
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    }
+  }
+}

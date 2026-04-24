@@ -1,0 +1,6 @@
+resources:
+  dashboards:
+    healthcare_analytics_dashboard_2026_03_05_15_05_03:
+      display_name: "Healthcare Analytics Dashboard 2026-03-05 15:05:03"
+      warehouse_id: 4b9b953939869799
+      file_path: ../src/healthcare_analytics_dashboard_2026_03_05_15_05_03.lvdash.json
